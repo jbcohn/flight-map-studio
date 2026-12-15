@@ -289,8 +289,11 @@ function initMap() {
     map.getPane('labelsPane').style.zIndex = 350;
     map.getPane('labelsPane').style.pointerEvents = 'none';
 
+    // CARTO Basemaps API Key (free non-commercial tier)
+    const CARTO_API_KEY = 'cb1_5qfy_1_d1d2952cbce944d4f748f4c5';
+
     // High-Resolution Retina Roads & Highways Layer (Carto Voyager @2x)
-    roadsLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}@2x.png', {
+    roadsLayer = L.tileLayer(`https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}@2x.png?key=${CARTO_API_KEY}`, {
         attribution: 'Roads &copy; OpenStreetMap &copy; CARTO',
         subdomains: 'abcd',
         pane: 'labelsPane',
@@ -299,7 +302,7 @@ function initMap() {
     }).addTo(map);
 
     // High-Resolution Retina Place Names & Boundaries Layer (Carto Voyager @2x)
-    labelsLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png', {
+    labelsLayer = L.tileLayer(`https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png?key=${CARTO_API_KEY}`, {
         attribution: 'Reference &copy; OpenStreetMap &copy; CARTO',
         subdomains: 'abcd',
         pane: 'labelsPane',
